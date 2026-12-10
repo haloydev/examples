@@ -2,4 +2,5 @@ name: static-site-busybox
 server: example.haloy.dev
 domains:
   - domain: static-site-busybox.haloy.dev
+health_check_path: /health
 

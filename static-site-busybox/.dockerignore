@@ -1,0 +1,8 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+haloy.yaml
+README.md
+.DS_Store
+.env*

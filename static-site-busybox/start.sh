@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Create health check endpoint
-cat > /home/static/health << 'EOF'
+cat > /home/static/health << EOF
 {
   "status": "healthy",
   "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
@@ -10,11 +10,6 @@ cat > /home/static/health << 'EOF'
   "version": "1.0.0"
 }
 EOF
-
-# Replace placeholders in index.html
-sed -i "s/REPLICA_ID_VALUE/${HALOY_REPLICA_ID:-'(not set)'}/g" /home/static/index.html
-sed -i "s/HEALTH_CHECK_PATH_VALUE/\/health/g" /home/static/index.html
-sed -i "s/TIMESTAMP_VALUE/$(date -u +%Y-%m-%dT%H:%M:%SZ)/g" /home/static/index.html
 
 # Function to handle shutdown
 shutdown() {

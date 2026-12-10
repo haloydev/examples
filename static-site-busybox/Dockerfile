@@ -1,12 +1,13 @@
 FROM busybox:1.37
 RUN adduser -D static
-USER static
 WORKDIR /home/static
 
-COPY . .
+COPY start.sh /usr/local/bin/start.sh
+RUN chmod +x /usr/local/bin/start.sh
 
-USER root
-RUN chmod +x start.sh
+COPY index.html haloy-curlew.svg ./
+RUN chown -R static:static /home/static
+
 USER static
 
-CMD ["./start.sh"]
+CMD ["/usr/local/bin/start.sh"]
