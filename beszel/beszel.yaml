@@ -1,8 +1,7 @@
 name: beszel
 preset: service
 server: example.haloy.dev
-image:
-  repository: "henrygd/beszel:latest"
+image: "henrygd/beszel:latest"
 domains:
   - domain: beszel.haloy.dev
 port: 8090

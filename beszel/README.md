@@ -1,6 +1,8 @@
 # Deploying Beszel with Haloy
 
-this is an example on how you can use haloy to deploy [Beszel](https://beszel.dev/) to multiple servers.
+This is an example of how you can use Haloy to deploy [Beszel](https://beszel.dev/) to multiple servers.
+
+Before deploying the agents, copy `env-example` to `.env` and fill in your Beszel key and agent tokens.
 
 ```bash
 # deploy dashboard
