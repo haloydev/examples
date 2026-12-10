@@ -12,8 +12,7 @@ targets:
   # Database Service
   postgres:
     preset: database
-    image:
-      repository: postgres:18
+    image: "postgres:18"
     port: 5432
     volumes:
       - postgres-data:/var/lib/postgresql
@@ -22,6 +21,7 @@ targets:
     domains:
       - domain: tanstack-start-postgres.haloy.dev
     port: 3000
+    health_check_path: /health
     env:
-      - name: NODE_ENV
-        value: production
+      - name: DATABASE_URL
+        value: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
