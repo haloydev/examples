@@ -5,4 +5,5 @@ node_modules
 dist
 .DS_Store
 *.db
+.env*
 haloy.yaml
